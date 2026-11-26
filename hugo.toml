@@ -12,6 +12,9 @@ title = "风间惟花 | AI Agent 开发者"
 [params]
   description = "风间惟花的个人博客与作品集，记录 AI Agent、系统软件、编程语言与校园项目实践。"
   author = "风间惟花"
+  icpRecord = "新ICP备2026010778号-1"
+  policeRecord = "冀公网安备13030202004273号"
+  policeRecordCode = "13030202004273"
 
 [markup]
   [markup.goldmark]

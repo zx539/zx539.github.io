@@ -1,6 +1,14 @@
 <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+<aside class="clock-widget" data-clock-widget aria-label="可移动时钟">
+  <button type="button" class="clock-widget__handle" data-clock-handle aria-label="移动时钟：拖动或使用方向键，Home 键复位" title="拖动或用方向键移动，Home 键复位">
+    <span class="clock-widget__grip" aria-hidden="true">⠿</span>
+    <time class="site-clock" data-site-clock aria-label="本地时间">--:--:--</time>
+  </button>
+  <button type="button" class="clock-widget__reset" data-clock-reset aria-label="重置时钟位置" title="重置时钟位置">↺</button>
+</aside>
+{{ $clockScript := resources.Get "js/clock-widget.js" | minify | fingerprint }}
+<script type="module" src="{{ $clockScript.RelPermalink }}" integrity="{{ $clockScript.Data.Integrity }}"></script>
 <aside class="site-tools" aria-label="页面工具">
-  <time class="site-clock" data-site-clock aria-label="本地时间">--:--:--</time>
   <button type="button" data-video-toggle aria-label="暂停背景视频" title="暂停背景视频">Ⅱ</button>
   <button type="button" data-scroll-top aria-label="返回顶部" title="返回顶部">↑</button>
 </aside>
@@ -11,7 +19,6 @@
     const scrollTopButton = document.querySelector("[data-scroll-top]");
     const videoButton = document.querySelector("[data-video-toggle]");
     const video = document.querySelector("[data-ambient-video]");
-    const clock = document.querySelector("[data-site-clock]");
     let scrollFrame = 0;
 
     const updateScroll = () => {
@@ -25,18 +32,6 @@
     const requestScrollUpdate = () => {
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(updateScroll);
-    };
-
-    const clockFormat = new Intl.DateTimeFormat("zh-CN", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hourCycle: "h23",
-    });
-    const updateClock = () => {
-      const now = new Date();
-      clock.textContent = clockFormat.format(now);
-      clock.dateTime = now.toISOString();
     };
 
     const syncVideoButton = () => {
@@ -80,11 +75,6 @@
     addEventListener("scroll", requestScrollUpdate, { passive: true });
     addEventListener("resize", requestScrollUpdate);
     updateScroll();
-    updateClock();
     syncVideoButton();
-    window.setInterval(updateClock, 1000);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) updateClock();
-    });
   })();
 </script>

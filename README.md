@@ -7,7 +7,8 @@
 - 中栏依次展示个人封面、最近文章、项目经历、所获奖项和最近周报。
 - 左栏提供导航与技能标签，点击“奖项”可直接跳转到奖项卡片。
 - 右栏展示每日一景、个人简介和友情链接。
-- 页面适配手机和桌面；下方时钟显示本地时、分、秒，每秒更新。
+- 页面适配手机和桌面；浮动时钟显示本地时、分、秒，每秒更新，可拖动并记住位置。
+- 全站页脚展示 ICP 与公安备案号，并链接到对应的官方查询页面。
 
 ## 内容目录
 
@@ -38,7 +39,7 @@ cd my-blog
 hugo server -D
 ```
 
-打开 `http://localhost:1313/`；`-D` 会包含草稿。页面下方时钟按访问者设备的本地时区显示 `HH:mm:ss`，每秒更新。
+打开 `http://localhost:1313/`；`-D` 会包含草稿。浮动时钟按访问者设备的本地时区显示 `HH:mm:ss`，每秒更新。按住时间区域可用鼠标或触屏拖动，位置会保存在当前浏览器，刷新和切换页面后保留；点击 `↺` 可复位。键盘聚焦时间区域后可用方向键移动，按住 Shift 加大步长，Home 键复位。
 
 生产构建与路径检查：
 
@@ -100,6 +101,7 @@ python3 scripts/new-content.py post my-new-post --title "项目复盘"
 ## 常用内容更新
 
 - 修改昵称、签名、头像、项目和奖项：编辑 `data/profile.yaml`；奖项填写在 `awards` 列表中，首页项目经历后自动展示。
+- 修改网站备案信息：编辑 `hugo.toml` 的 `params.icpRecord`、`params.policeRecord` 和 `params.policeRecordCode`。
 - 修改浏览器标签图标：替换 `static/images/favicon.png` 和 `static/images/apple-touch-icon.png`。
 - 添加友情链接：将头像放进 `static/images/friends/`，再向 `data/friends.yaml` 追加对象。
 - 添加每日一景：使用 `python3 scripts/new-content.py photo 名称`，将图片放入生成的文件夹并编辑 `index.md`。
@@ -108,6 +110,8 @@ python3 scripts/new-content.py post my-new-post --title "项目复盘"
 ## 服务器部署
 
 按 [服务器部署指南](DEPLOYMENT.md) 操作：在 Ubuntu 服务器上拉取代码，用 Hugo 构建，再由 Nginx 托管并配置 HTTPS。完成指南第 6 节的 GitCode WebHook 配置后，向 `codex/sakura-template-layout` 分支推送就会自动拉取、构建和发布。
+
+已经在腾讯云申请 SSL 证书时，按 [腾讯云 SSL 证书部署指南](docs/SSL_TENCENT_CLOUD.md) 下载 Nginx 证书并配置 HTTPS；文档包含域名覆盖检查、安装、验证、续期和回滚步骤。
 
 主域名为 `zxpage.online`，同时支持 `www.zxpage.online`，网站显示在域名根路径 `/`。
 

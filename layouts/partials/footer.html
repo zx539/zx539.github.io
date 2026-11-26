@@ -3,6 +3,14 @@
   <div>
     <strong>{{ site.Params.author }}</strong>
     <p>© {{ now.Format "2006" }} · Built with Hugo</p>
+    <nav class="footer-records" aria-label="网站备案信息">
+      {{ with site.Params.icpRecord }}
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{{ . }}</a>
+      {{ end }}
+      {{ with site.Params.policeRecord }}
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code={{ site.Params.policeRecordCode }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>
+      {{ end }}
+    </nav>
   </div>
   <div class="footer-links">
     <a href="mailto:{{ $profile.email }}">{{ $profile.email }}</a>

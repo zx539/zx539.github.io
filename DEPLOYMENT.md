@@ -77,14 +77,16 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## 5. 启用 HTTPS
 
-确认两个域名都已解析到服务器，公网能访问 80 端口，再执行：
+已经申请腾讯云 SSL 证书时，按 [腾讯云 SSL 证书部署指南](docs/SSL_TENCENT_CLOUD.md) 操作：确认已经签发及实际覆盖域名，下载 Nginx 格式证书，上传到服务器并配置 HTTPS。指南包含证书与私钥检查、完整 Nginx 配置、保留 GitCode WebHook、续期替换和回滚方法。证书及私钥放在网站目录之外，不提交到仓库。此方式无需执行下面的 Certbot 命令。
+
+如果选择由 Certbot 申请和管理证书，确认两个域名都已解析到服务器，公网能访问 80 端口，再执行（与上面的腾讯云手动证书方式二选一，不要混用本站的证书管理）：
 
 ```bash
 sudo certbot --nginx -d zxpage.online -d www.zxpage.online --redirect
 sudo certbot renew --dry-run
 ```
 
-按提示完成申请，然后访问：
+完成所选方式的安装和 Nginx 重载后，访问实际已部署证书的域名；两个域名都启用时检查：
 
 - https://zxpage.online/
 - https://www.zxpage.online/
@@ -180,7 +182,7 @@ curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://127.0.0.1:9001/
 
 ### 6.3 让 Nginx 转发 WebHook
 
-在 Certbot 配置的 **HTTPS 站点 `server` 块**里加入下面的 `location`（与现有 `location /` 同级）：
+在本站的 **HTTPS 站点 `server` 块**里加入下面的 `location`（与现有 `location /` 同级，适用于腾讯云证书或 Certbot）。如果已使用腾讯云 SSL 指南中的完整配置并保留了该规则，不要重复添加：
 
 ```nginx
 location = /gitcode-webhook {

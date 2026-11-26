@@ -1538,6 +1538,21 @@ h3 {
   font-weight: 900;
 }
 
+.footer-records {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.footer-records a:hover {
+  color: var(--vermilion);
+  text-decoration: underline;
+}
+
 @media (max-width: 960px) {
   .anime-hero__layout {
     grid-template-columns: 1fr 0.78fr;
@@ -1945,7 +1960,7 @@ body,
   bottom: 18px;
   z-index: 200;
   display: grid;
-  grid-template-columns: auto 40px 40px;
+  grid-template-columns: 40px 40px;
   align-items: center;
   gap: 6px;
   padding: 6px;
@@ -1956,14 +1971,77 @@ body,
   backdrop-filter: blur(12px);
 }
 
+.clock-widget {
+  position: fixed;
+  right: 18px;
+  bottom: 82px;
+  z-index: 201;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 16px);
+  padding: 4px;
+  border: 1px solid rgba(76, 41, 68, 0.35);
+  border-radius: var(--corner);
+  background: rgba(255, 250, 253, 0.94);
+  box-shadow: 5px 6px 0 rgba(93, 44, 78, 0.12);
+}
+
+.clock-widget.is-positioned {
+  right: auto;
+  bottom: auto;
+}
+
+.clock-widget button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--corner);
+  color: var(--vermilion);
+  background: transparent;
+  font: inherit;
+}
+
+.clock-widget__handle {
+  gap: 5px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.clock-widget.is-dragging .clock-widget__handle {
+  cursor: grabbing;
+}
+
+.clock-widget__grip {
+  font-size: 1rem;
+}
+
 .site-clock {
-  min-width: 78px;
-  padding-inline: 8px;
+  min-width: 72px;
   color: var(--vermilion);
   font-size: 0.72rem;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+.clock-widget__reset {
+  min-width: 40px;
+  cursor: pointer;
+}
+
+.clock-widget button:hover {
+  background: #ffe7f1;
+}
+
+.clock-widget button:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
 }
 
 .site-tools button {
@@ -2197,7 +2275,16 @@ body,
   .site-tools {
     right: 10px;
     bottom: 10px;
-    grid-template-columns: auto 40px 40px;
+    grid-template-columns: 40px 40px;
+  }
+
+  .clock-widget {
+    right: 10px;
+    bottom: 74px;
+  }
+
+  .site-footer {
+    padding-bottom: 110px;
   }
 
   .blog-index,
